@@ -1,0 +1,32 @@
+classes:
+  - slug: hex_key_set
+    name: Hex Key Set
+
+paths:
+  meshes_dir: meshes
+  reference_photos_dir: reference_photos
+  backgrounds_dir: backgrounds
+  synthetic_dir: data/synthetic_hex
+  real_dir: data/real
+  dataset_dir: data/dataset_hex
+
+mesh_prep:
+  model_name: stabilityai/TripoSR
+  triposr_dir: third_party/TripoSR
+  output_format: .obj
+
+render:
+  images_per_class: 400
+  sprites_per_class: 80
+  resolution: [640, 640]
+  camera_distance_range: [0.5, 2.0]
+  light_intensity_range: [80, 600]
+  composite_scale_range: [0.10, 0.70]
+
+training:
+  model: yolov8m.pt
+  epochs: 60
+  batch_size: 16
+  imgsz: 640
+  fine_tune_epochs: 20
+  fine_tune_lr: 0.001

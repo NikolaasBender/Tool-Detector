@@ -1,0 +1,120 @@
+classes:
+  - slug: hex_key_set
+    name: Hex Key Set
+  - slug: spoke_wrench
+    name: Spoke Wrench
+  - slug: chain_breaker
+    name: Chain Breaker
+  - slug: chain_whip
+    name: Chain Whip
+  - slug: cassette_lockring_tool
+    name: Cassette Lockring Tool
+  - slug: cone_wrench
+    name: Cone Wrench
+  - slug: pedal_wrench
+    name: Pedal Wrench
+  - slug: cable_cutter
+    name: Cable Cutter
+  - slug: tire_levers
+    name: Tire Levers
+  - slug: bottom_bracket_tool
+    name: Bottom Bracket Tool
+  - slug: derailleur_alignment_gauge
+    name: Derailleur Alignment Gauge
+  - slug: ratchet_handle
+    name: Ratchet Handle
+  - slug: socket
+    name: Socket
+  - slug: combination_wrench
+    name: Combination Wrench
+  - slug: torque_wrench
+    name: Torque Wrench
+  - slug: oil_filter_wrench
+    name: Oil Filter Wrench
+  - slug: obd_scanner
+    name: OBD Scanner
+  - slug: compression_tester
+    name: Compression Tester
+  - slug: brake_bleeder_kit
+    name: Brake Bleeder Kit
+  - slug: multimeter
+    name: Multimeter
+  - slug: jigsaw
+    name: Jigsaw
+  - slug: random_orbital_sander
+    name: Random Orbital Sander
+  - slug: hand_plane
+    name: Hand Plane
+  - slug: chisel
+    name: Chisel
+  - slug: mallet
+    name: Mallet
+  - slug: speed_square
+    name: Speed Square
+  - slug: marking_gauge
+    name: Marking Gauge
+  - slug: pocket_hole_jig
+    name: Pocket Hole Jig
+  - slug: brad_nailer
+    name: Brad Nailer
+  - slug: spokeshave
+    name: Spokeshave
+  - slug: circular_saw
+    name: Circular Saw
+  - slug: soldering_iron
+    name: Soldering Iron
+  - slug: hot_air_rework
+    name: Hot Air Rework
+  - slug: heat_gun
+    name: Heat Gun
+  - slug: dremel
+    name: Dremel
+  - slug: helping_hands
+    name: Helping Hands
+  - slug: crimping_tool
+    name: Crimping Tool
+  - slug: screwdriver
+    name: Screwdriver
+  - slug: pliers
+    name: Pliers
+  - slug: hammer
+    name: Hammer
+  - slug: wire_strippers
+    name: Wire Strippers
+  - slug: tape_measure
+    name: Tape Measure
+  - slug: c_clamp
+    name: C Clamp
+  - slug: cordless_drill
+    name: Cordless Drill
+  - slug: level
+    name: Level
+
+paths:
+  meshes_dir: meshes
+  reference_photos_dir: reference_photos
+  backgrounds_dir: backgrounds
+  synthetic_dir: data/synthetic
+  real_dir: data/real
+  dataset_dir: data/dataset
+
+mesh_prep:
+  model_name: stabilityai/TripoSR
+  triposr_dir: third_party/TripoSR
+  output_format: .obj
+
+render:
+  images_per_class: 200
+  sprites_per_class: 50       # RGBA sprites rendered per class (reused across composites)
+  resolution: [640, 640]
+  camera_distance_range: [0.6, 2.5]
+  light_intensity_range: [100, 500]
+  composite_scale_range: [0.15, 0.65]  # tool occupies 15-65% of image width
+
+training:
+  model: yolov8m.pt
+  epochs: 100
+  batch_size: 16
+  imgsz: 640
+  fine_tune_epochs: 30
+  fine_tune_lr: 0.001

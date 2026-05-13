@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+.venv/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Data — generated, large, or private
+data/
+backgrounds/photos/
+
+# Label Studio database and local env
+data/real_tool_data/label_studio.sqlite3
+data/real_tool_data/.env
+data/real_tool_data/media/
+data/real_tool_data/mydata/
+data/real_tool_data/basement_data/
+data/real_tool_data/test_data/
+
+# Training runs (large artifacts; copy best.pt to models/ instead)
+runs/
+
+# Base model downloads (auto-downloaded by ultralytics/blenderproc)
+*.pt
+!models/*.pt
+
+# BlenderProc downloads
+blenderproc_resources/
+
+# Third-party clones
+third_party/
+
+# Misc
+logs/
+*.log

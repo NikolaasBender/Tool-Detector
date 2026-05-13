@@ -1,0 +1,29 @@
+classes:
+  - slug: allen_key_set
+    name: allen key set
+  - slug: allen_key
+    name: allen key
+  - slug: screw_driver
+    name: screw driver
+  - slug: hammer
+    name: hammer
+  - slug: cutters
+    name: cutters
+  - slug: pliers
+    name: pliers
+
+paths:
+  meshes_dir: meshes
+  reference_photos_dir: reference_photos
+  backgrounds_dir: backgrounds
+  synthetic_dir: data/synthetic_real
+  real_dir: data/real
+  dataset_dir: data/dataset_real
+
+training:
+  model: yolov8m.pt
+  epochs: 100
+  batch_size: 8
+  imgsz: 640
+  fine_tune_epochs: 30
+  fine_tune_lr: 0.0005

@@ -1,0 +1,60 @@
+name: Push to Hugging Face Hub
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'models/*.pt'
+    branches:
+      - main
+
+jobs:
+  push-to-hub:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (with LFS)
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install huggingface_hub
+        run: pip install huggingface_hub
+
+      - name: Push weights and model card to Hub
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import os
+          from pathlib import Path
+          from huggingface_hub import HfApi
+
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo_id = "x-not/tool-detector"
+
+          for pt_file in sorted(Path("models").glob("*.pt")):
+              print(f"Uploading {pt_file} → {pt_file.name}")
+              api.upload_file(
+                  path_or_fileobj=str(pt_file),
+                  path_in_repo=pt_file.name,
+                  repo_id=repo_id,
+                  repo_type="model",
+              )
+
+          card = Path("model_card.md")
+          if card.exists():
+              print("Uploading model card → README.md")
+              api.upload_file(
+                  path_or_fileobj=str(card),
+                  path_in_repo="README.md",
+                  repo_id=repo_id,
+                  repo_type="model",
+              )
+
+          print("Done.")
+          EOF

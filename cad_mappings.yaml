@@ -1,0 +1,11 @@
+# Example mapping file for organize-cad
+# Use with: uv run organize-cad --mapping-file cad_mappings.yaml
+#
+# Format: class_slug: /path/to/cad/file.stl
+
+hex_key_set: "meshes/Metric Allen Wrench_Hex Key Set - 1802360/files/allen_wrenches.stl"
+cassette_lockring_tool: "meshes/Shimano Cassette Removal Tool - 2857584/files/shimano_cassette_removal_tool.stl"
+
+# Add more mappings below:
+# pedal_wrench: meshes/pedal_wrench/pedal_wrench.stl
+# spoke_wrench: meshes/spoke_wrench/spoke_wrench.stl

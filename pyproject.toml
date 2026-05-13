@@ -1,0 +1,43 @@
+[project]
+name = "tool-detector"
+version = "0.1.0"
+description = "Object detection model for handheld tools, trained on synthetic data"
+requires-python = ">=3.12"
+dependencies = [
+    "trimesh",
+    "Pillow",
+    "torch==2.5.1+cu124",
+    "ultralytics>=8.0",
+    "pycocotools",
+    "PyYAML",
+    # TripoSR deps (not pip-installable itself, cloned separately)
+    "omegaconf",
+    "einops",
+    "transformers",
+    "rembg[gpu]",
+    "huggingface-hub",
+    "imageio[ffmpeg]",
+    "xatlas",
+    "moderngl",
+    "blenderproc",
+    "nicegui>=1.4.25",
+]
+
+[tool.uv]
+package = true
+extra-index-url = ["https://download.pytorch.org/whl/cu124"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scripts"]
+
+[project.scripts]
+organize-cad = "scripts.organize_cad:main"
+mesh-prep = "scripts.mesh_prep:main"
+tool-composite = "scripts.composite:main"
+tool-train = "scripts.train:main"
+tool-ls-backend = "scripts.ls_backend:main"
+ls-to-yolo = "scripts.ls_to_yolo:main"
